@@ -22,8 +22,9 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-   private final String  secret= "a-string-secret-at-least-256-bits-long";
+   private final String  secret = "a-string-secret-at-least-256-bits-long";
 
+   @Override
     protected  void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
         final String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
